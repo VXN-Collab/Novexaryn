@@ -1,1 +1,888 @@
 
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NOVEXARYN – Modern webbdesign med fokus på kvalitet, identitet och användarupplevelse.">
+<meta name="theme-color" content="#070810">
+<title>NOVEXARYN | Beyond Expectations</title>
+<style>
+:root{
+--bg:#070810;
+--panel:#10121e;
+--text:#f5f6ff;
+--muted:#a0a5ba;
+--blue:#6595ff;
+--purple:#a56bff;
+--border:#ffffff18;
+--gradient:linear-gradient(110deg,#6595ff,#a56bff);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+line-height:1.7;
+overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+header{
+position:sticky;
+top:0;
+z-index:100;
+background:#070810e8;
+backdrop-filter:blur(20px);
+border-bottom:1px solid var(--border);
+}
+.navbar{
+max-width:1250px;
+margin:auto;
+padding:20px 25px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+.brand{
+font-size:23px;
+font-weight:900;
+letter-spacing:4px;
+}
+.brand span{color:var(--blue)}
+nav{display:flex;gap:25px;align-items:center}
+nav a{
+font-size:13px;
+color:var(--muted);
+transition:.3s;
+}
+nav a:hover{color:white}
+.nav-button{
+display:none;
+background:none;
+border:1px solid var(--border);
+color:white;
+padding:8px 14px;
+border-radius:8px;
+cursor:pointer;
+}
+.hero{
+min-height:88vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+padding:90px 20px;
+background:
+radial-gradient(ellipse at 20% 30%,#2853bf35,transparent 55%),
+radial-gradient(ellipse at 80% 60%,#792dcf30,transparent 50%);
+}
+.hero:before{
+content:"";
+position:absolute;
+inset:0;
+background-image:
+linear-gradient(#ffffff06 1px,transparent 1px),
+linear-gradient(90deg,#ffffff06 1px,transparent 1px);
+background-size:50px 50px;
+mask-image:linear-gradient(black,transparent);
+}
+.orb{
+position:absolute;
+width:340px;
+height:340px;
+border-radius:50%;
+border:1px solid #6595ff35;
+box-shadow:0 0 90px #527aff20,inset 0 0 60px #a56bff15;
+animation:float 7s ease-in-out infinite;
+pointer-events:none;
+}
+@keyframes float{
+0%,100%{transform:translateY(-15px) rotate(0)}
+50%{transform:translateY(25px) rotate(180deg)}
+}
+.hero-content{position:relative;z-index:1;max-width:1100px}
+.eyebrow{
+font-size:11px;
+letter-spacing:4px;
+font-weight:bold;
+text-transform:uppercase;
+color:var(--blue);
+margin-bottom:20px;
+}
+.hero h1{
+font-size:clamp(34px,9vw,115px);
+letter-spacing:clamp(2px,1vw,12px);
+font-weight:900;
+line-height:1.2;
+background:linear-gradient(110deg,#fff,#a9c5ff,#c6a4ff);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+.tagline{
+font-size:clamp(12px,2.5vw,24px);
+letter-spacing:5px;
+margin:20px 0 35px;
+}
+.hero-description{
+color:var(--muted);
+max-width:650px;
+margin:0 auto 30px;
+font-size:17px;
+}
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:15px 25px;
+border-radius:8px;
+background:var(--gradient);
+color:#080a13;
+font-size:13px;
+font-weight:bold;
+border:1px solid transparent;
+cursor:pointer;
+transition:.3s;
+margin:5px;
+}
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 35px #6595ff40;
+}
+.btn-outline{
+background:transparent;
+border:1px solid #6595ff70;
+color:white;
+}
+section{padding:100px 24px}
+.container{max-width:1150px;margin:auto}
+.center{text-align:center}
+h2{
+font-size:clamp(30px,5vw,55px);
+line-height:1.2;
+letter-spacing:-1px;
+margin-bottom:20px;
+}
+h3{font-size:23px;line-height:1.4;margin-bottom:12px}
+.description{
+color:var(--muted);
+max-width:650px;
+margin:0 auto 40px;
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+border-top:1px solid var(--border);
+border-bottom:1px solid var(--border);
+background:#0b0d17;
+padding:35px 20px;
+text-align:center;
+}
+.stats strong{
+display:block;
+font-size:34px;
+color:var(--blue);
+}
+.stats span{font-size:12px;color:var(--muted)}
+.grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:22px;
+margin-top:40px;
+}
+.card{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:16px;
+padding:30px;
+transition:transform .3s,border-color .3s;
+}
+.card:hover{
+transform:translateY(-5px);
+border-color:#6595ff80;
+}
+.card p{color:var(--muted);font-size:15px}
+.service-icon{
+width:55px;
+height:55px;
+display:grid;
+place-items:center;
+border:1px solid #6595ff50;
+background:#6595ff15;
+border-radius:12px;
+color:var(--blue);
+font-size:26px;
+margin-bottom:25px;
+}
+.portfolio-section{background:#0b0d16}
+.project{
+border:1px solid var(--border);
+border-radius:16px;
+background:var(--panel);
+overflow:hidden;
+transition:.3s;
+}
+.project:hover{
+transform:translateY(-5px);
+border-color:var(--blue);
+}
+.project-visual{
+height:250px;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+overflow:hidden;
+text-align:center;
+padding:20px;
+}
+.project-visual:before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(transparent,#0009);
+}
+.project-visual div{position:relative;z-index:1}
+.project-visual strong{
+display:block;
+font-size:27px;
+line-height:1.3;
+}
+.project-visual small{
+letter-spacing:3px;
+font-size:10px;
+}
+.motor{
+background:
+linear-gradient(#00142d60,#00142dc0),
+url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85') center/cover;
+}
+.salon{
+background:
+linear-gradient(#32201340,#322013a0),
+url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=85') center/cover;
+font-family:Georgia,serif;
+color:#f3dfb8;
+}
+.restaurant{
+background:
+linear-gradient(#10291b50,#10291bc0),
+url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85') center/cover;
+font-family:Georgia,serif;
+color:#f3dfb8;
+}
+.project-info{padding:25px}
+.project-number{
+color:var(--blue);
+font-size:11px;
+letter-spacing:3px;
+margin-bottom:10px;
+}
+.project-info p{color:var(--muted);font-size:14px}
+.project-link{
+display:block;
+color:var(--blue);
+font-weight:bold;
+font-size:13px;
+margin-top:20px;
+}
+.pricing{
+background:radial-gradient(ellipse at center,#24164350,transparent 65%);
+}
+.price-card{display:flex;flex-direction:column}
+.price-card .btn{margin-top:auto}
+.price{
+font-size:38px;
+font-weight:900;
+margin:15px 0 0;
+}
+.price-note{
+font-size:12px!important;
+color:var(--muted);
+margin-bottom:25px;
+}
+.features{
+list-style:none;
+margin:20px 0 30px;
+}
+.features li{
+padding:10px 0;
+border-bottom:1px solid var(--border);
+font-size:14px;
+}
+.features li:before{
+content:"✓";
+color:var(--blue);
+margin-right:10px;
+}
+.featured{
+border-color:var(--purple);
+box-shadow:0 0 45px #a56bff15;
+}
+.plan-label{
+font-size:11px;
+letter-spacing:2px;
+color:var(--purple);
+margin-bottom:10px;
+}
+.process{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+margin-top:40px;
+}
+.step{
+padding:25px 0;
+border-top:1px solid var(--border);
+}
+.step-number{
+font-size:38px;
+font-weight:bold;
+color:var(--blue);
+margin-bottom:15px;
+}
+.step p{color:var(--muted);font-size:14px}
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+.about p{color:var(--muted);margin-bottom:20px}
+.brand-art{
+min-height:350px;
+border:1px solid var(--border);
+border-radius:20px;
+display:grid;
+place-items:center;
+background:
+radial-gradient(circle,#6595ff25,transparent 60%),
+#0c0e19;
+}
+.brand-symbol{
+font-size:180px;
+font-weight:900;
+line-height:1;
+background:var(--gradient);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+filter:drop-shadow(0 0 35px #6595ff60);
+}
+.contact{
+background:
+radial-gradient(ellipse at bottom,#36205b50,transparent 70%),
+#0b0d16;
+}
+form{
+max-width:700px;
+margin:35px auto 0;
+text-align:left;
+}
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+.full{grid-column:1/-1}
+label{
+display:block;
+font-size:13px;
+margin-bottom:7px;
+color:var(--muted);
+}
+input,select,textarea{
+width:100%;
+background:#10121e;
+color:white;
+border:1px solid var(--border);
+padding:15px;
+border-radius:8px;
+outline:none;
+font-size:16px;
+color-scheme:dark;
+}
+input:focus,select:focus,textarea:focus{
+border-color:var(--blue);
+}
+textarea{min-height:130px;resize:vertical}
+form .btn{width:100%;margin:20px 0}
+.notice{
+font-size:13px;
+color:var(--muted);
+padding:15px;
+border:1px solid var(--border);
+border-radius:8px;
+}
+#confirmation{
+display:none;
+margin-top:20px;
+padding:20px;
+border:1px solid #6595ff50;
+border-radius:8px;
+background:#6595ff15;
+}
+footer{
+padding:50px 25px;
+border-top:1px solid var(--border);
+text-align:center;
+}
+footer p{
+color:var(--muted);
+font-size:12px;
+margin-top:10px;
+}
+.footer-links{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin:20px 0;
+font-size:13px;
+}
+.reveal{
+animation:appear .9s ease both;
+}
+@keyframes appear{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:850px){
+.grid{grid-template-columns:1fr}
+.about{grid-template-columns:1fr;gap:30px}
+.process{grid-template-columns:1fr 1fr}
+section{padding:65px 20px}
+.nav-button{display:block}
+nav{
+display:none;
+position:absolute;
+top:100%;
+left:0;
+right:0;
+background:#10121e;
+padding:25px;
+flex-direction:column;
+align-items:stretch;
+border-bottom:1px solid var(--border);
+}
+nav.open{display:flex}
+nav a{padding:8px}
+.hero{min-height:80vh}
+.project-visual{height:240px}
+.brand-art{min-height:250px}
+}
+@media(max-width:500px){
+.form-grid{grid-template-columns:1fr}
+.stats strong{font-size:25px}
+.stats span{font-size:10px}
+.brand{font-size:18px;letter-spacing:3px}
+.hero-description{font-size:15px}
+.tagline{letter-spacing:3px}
+.card{padding:25px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*:before,*:after{
+animation:none!important;
+transition:none!important;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="navbar">
+<a class="brand" href="#hem">NOVE<span>X</span>ARYN</a>
+<button class="nav-button" id="menuButton" aria-label="Öppna meny" aria-expanded="false">MENY</button>
+<nav id="navigation">
+<a href="#hem">Hem</a>
+<a href="#tjanster">Tjänster</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#priser">Priser</a>
+<a href="#om">Om oss</a>
+<a href="#kontakt">Kontakt</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="hem">
+<div class="orb"></div>
+<div class="hero-content reveal">
+<div class="eyebrow">Independent Digital Design</div>
+<h1>NOVEXARYN</h1>
+<div class="tagline">BEYOND EXPECTATIONS.</div>
+<p class="hero-description">
+Vi skapar digitala upplevelser som gör mer än att bara synas. Modern design, tydlig identitet och hemsidor byggda för att göra intryck.
+</p>
+<a class="btn" href="#portfolio">UTFORSKA PORTFOLION</a>
+<a class="btn btn-outline" href="#kontakt">STARTA ETT PROJEKT</a>
+</div>
+</section>
+
+<div class="stats">
+<div>
+<strong>03</strong>
+<span>PORTFOLIOPROJEKT</span>
+</div>
+<div>
+<strong>100%</strong>
+<span>FOKUS PÅ DESIGN</span>
+</div>
+<div>
+<strong>01</strong>
+<span>GEMENSAM VISION</span>
+</div>
+</div>
+
+<section id="tjanster">
+<div class="container">
+<div class="center">
+<div class="eyebrow">What we do</div>
+<h2>Mer än bara en hemsida.</h2>
+<p class="description">
+Digital design anpassad efter verksamhetens identitet, behov och ambitioner.
+</p>
+</div>
+
+<div class="grid">
+<article class="card">
+<div class="service-icon">&lt;/&gt;</div>
+<h3>Webbdesign</h3>
+<p>Moderna hemsidor med en genomtänkt struktur, personlig design och tydlig presentation av dina tjänster.</p>
+</article>
+
+<article class="card">
+<div class="service-icon">◇</div>
+<h3>Digital identitet</h3>
+<p>En sammanhängande visuell stil med färger, typografi och detaljer som representerar ditt varumärke.</p>
+</article>
+
+<article class="card">
+<div class="service-icon">▣</div>
+<h3>Responsiv design</h3>
+<p>Hemsidor utvecklade för att fungera på mobiltelefoner, surfplattor och datorer.</p>
+</article>
+
+<article class="card">
+<div class="service-icon">↗</div>
+<h3>Digital närvaro</h3>
+<p>Tydliga kontaktvägar, presentation av verksamheten och grundläggande sökmotoranpassning.</p>
+</article>
+
+<article class="card">
+<div class="service-icon">＋</div>
+<h3>Funktioner</h3>
+<p>Kontaktformulär, menyer, tjänstekataloger och bokningslösningar efter överenskommelse.</p>
+</article>
+
+<article class="card">
+<div class="service-icon">⟳</div>
+<h3>Vidareutveckling</h3>
+<p>Möjlighet till framtida uppdateringar och förbättringar när din verksamhet utvecklas.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="portfolio-section" id="portfolio">
+<div class="container">
+<div class="center">
+<div class="eyebrow">Selected work</div>
+<h2>Vår portfolio.</h2>
+<p class="description">
+Tre självständiga konceptprojekt. Tre olika branscher. En gemensam ambition att skapa genomtänkt digital design.
+</p>
+</div>
+
+<div class="grid">
+
+<article class="project">
+<div class="project-visual motor">
+<div>
+<small>AUTOMOTIVE</small>
+<strong>NORDIC<br>MOTORSERVICE</strong>
+</div>
+</div>
+<div class="project-info">
+<div class="project-number">PROJECT 001</div>
+<h3>Nordic Motorservice</h3>
+<p>En modern hemsida för en fiktiv bilverkstad med tjänster, fordonsbilder och demobokning.</p>
+<a class="project-link" href="https://nordic-motorservice.netlify.app" target="_blank" rel="noopener noreferrer">BESÖK HEMSIDAN ↗</a>
+</div>
+</article>
+
+<article class="project">
+<div class="project-visual salon">
+<div>
+<small>BEAUTY & STYLE</small>
+<strong>Maison Élégance</strong>
+</div>
+</div>
+<div class="project-info">
+<div class="project-number">PROJECT 002</div>
+<h3>Maison Élégance</h3>
+<p>Ett exklusivt salongskoncept med elegant design, behandlingar och ett interaktivt bokningsformulär i demoläge.</p>
+<a class="project-link" href="https://maison-elegance-novexaryn.netlify.app" target="_blank" rel="noopener noreferrer">BESÖK HEMSIDAN ↗</a>
+</div>
+</article>
+
+<article class="project">
+<div class="project-visual restaurant">
+<div>
+<small>ITALIAN GASTRONOMY</small>
+<strong>VELLORA</strong>
+</div>
+</div>
+<div class="project-info">
+<div class="project-number">PROJECT 003</div>
+<h3>Vellora</h3>
+<p>Ett italienskt restaurangkoncept med exklusiv atmosfär, digital meny och demobokning av bord.</p>
+<a class="project-link" href="https://vellora-novexaryn.netlify.app" target="_blank" rel="noopener noreferrer">BESÖK HEMSIDAN ↗</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="pricing" id="priser">
+<div class="container">
+<div class="center">
+<div class="eyebrow">Your next investment</div>
+<h2>Välj din nivå.</h2>
+<p class="description">
+Preliminära prispaket för olika digitala behov. Slutligt pris och omfattning fastställs inför varje uppdrag.
+</p>
+</div>
+
+<div class="grid">
+
+<article class="card price-card">
+<div class="plan-label">THE ESSENTIAL</div>
+<h3>Starter</h3>
+<p>För mindre verksamheter som vill etablera en digital närvaro.</p>
+<div class="price">2 995 kr</div>
+<p class="price-note">Frånpris exkl. moms</p>
+<ul class="features">
+<li>En komplett landningssida</li>
+<li>Mobilanpassad design</li>
+<li>Anpassade färger och typsnitt</li>
+<li>Kontaktsektion</li>
+<li>En korrekturomgång</li>
+</ul>
+<a class="btn btn-outline package" data-package="Starter" href="#kontakt">VÄLJ STARTER</a>
+</article>
+
+<article class="card price-card featured">
+<div class="plan-label">THE EXPANSION</div>
+<h3>Professional</h3>
+<p>För verksamheter som vill ha en mer omfattande digital presentation.</p>
+<div class="price">5 995 kr</div>
+<p class="price-note">Frånpris exkl. moms</p>
+<ul class="features">
+<li>Upp till fem undersidor</li>
+<li>Allt i Starter</li>
+<li>Individuellt anpassad design</li>
+<li>Grundläggande SEO</li>
+<li>Kontaktformulär efter överenskommelse</li>
+<li>Två korrekturomgångar</li>
+</ul>
+<a class="btn package" data-package="Professional" href="#kontakt">VÄLJ PROFESSIONAL</a>
+</article>
+
+<article class="card price-card">
+<div class="plan-label">BEYOND EXPECTATIONS</div>
+<h3>Premium</h3>
+<p>För verksamheter med större ambitioner och individuella behov.</p>
+<div class="price">9 995 kr</div>
+<p class="price-note">Frånpris exkl. moms</p>
+<ul class="features">
+<li>Allt i Professional</li>
+<li>Mer avancerad visuell design</li>
+<li>Anpassade animationer</li>
+<li>Utökad struktur och innehåll</li>
+<li>Integrationer enligt separat offert</li>
+<li>Tre korrekturomgångar</li>
+</ul>
+<a class="btn btn-outline package" data-package="Premium" href="#kontakt">VÄLJ PREMIUM</a>
+</article>
+
+</div>
+
+<p class="notice" style="margin-top:25px;text-align:center">
+Priserna är preliminära. Domän, externa tjänster, löpande drift och eventuella licenser ingår inte om inget annat avtalas. Beställningar och betalningar är ännu inte aktiverade.
+</p>
+</div>
+</section>
+
+<section id="process">
+<div class="container">
+<div class="center">
+<div class="eyebrow">From vision to reality</div>
+<h2>Så arbetar vi.</h2>
+</div>
+
+<div class="process">
+<div class="step">
+<div class="step-number">01</div>
+<h3>Vision</h3>
+<p>Vi går igenom verksamheten, målen och dina önskemål.</p>
+</div>
+<div class="step">
+<div class="step-number">02</div>
+<h3>Design</h3>
+<p>Vi skapar ett visuellt koncept anpassat efter din identitet.</p>
+</div>
+<div class="step">
+<div class="step-number">03</div>
+<h3>Development</h3>
+<p>Designen utvecklas till en fungerande och responsiv hemsida.</p>
+</div>
+<div class="step">
+<div class="step-number">04</div>
+<h3>Launch</h3>
+<p>Efter godkännande och testning förbereds hemsidan för publicering.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="om">
+<div class="container about">
+<div>
+<div class="eyebrow">The identity</div>
+<h2>Beyond Expectations.</h2>
+<p>NOVEXARYN är ett självständigt webbdesigninitiativ med ambitionen att göra modern digital design tillgänglig för mindre och växande verksamheter.</p>
+<p>Vi tror att varje verksamhet förtjänar en digital identitet som känns genomtänkt, professionell och unik.</p>
+<p>Vår portfolio visar hur olika branscher kan få helt olika uttryck utan att kompromissa med användarupplevelsen.</p>
+<a class="btn" href="#portfolio">UPPTÄCK VÅRT ARBETE</a>
+</div>
+<div class="brand-art">
+<div class="brand-symbol">X</div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="kontakt">
+<div class="container center">
+<div class="eyebrow">Let's build something</div>
+<h2>Din vision börjar här.</h2>
+<p class="description">
+NOVEXARYN förbereder lanseringen. Utforska hur en framtida projektförfrågan kommer att fungera.
+</p>
+
+<form id="contactForm">
+<div class="form-grid">
+
+<div>
+<label for="name">Ditt namn</label>
+<input id="name" placeholder="För- och efternamn" required>
+</div>
+
+<div>
+<label for="company">Verksamhet</label>
+<input id="company" placeholder="Företagets namn">
+</div>
+
+<div class="full">
+<label for="email">E-postadress</label>
+<input id="email" type="email" placeholder="Din e-postadress" required>
+</div>
+
+<div class="full">
+<label for="package">Önskat paket</label>
+<select id="package" required>
+<option value="">Välj ett alternativ</option>
+<option>Starter</option>
+<option>Professional</option>
+<option>Premium</option>
+<option>Annat projekt</option>
+</select>
+</div>
+
+<div class="full">
+<label for="message">Berätta om ditt projekt</label>
+<textarea id="message" placeholder="Vad skulle du vilja skapa?" required></textarea>
+</div>
+
+</div>
+
+<button class="btn" type="submit">TESTA PROJEKTFÖRFRÅGAN</button>
+
+<div class="notice">
+Formuläret är för närvarande i demoläge. Inga uppgifter skickas eller sparas och ingen beställning genomförs. Använd gärna fiktiva uppgifter.
+</div>
+
+<div id="confirmation" role="status"></div>
+
+</form>
+</div>
+</section>
+
+</main>
+
+<footer>
+<a class="brand" href="#hem">NOVE<span>X</span>ARYN</a>
+<p style="letter-spacing:4px">BEYOND EXPECTATIONS.</p>
+
+<div class="footer-links">
+<a href="#tjanster">Tjänster</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#priser">Priser</a>
+<a href="#kontakt">Kontakt</a>
+</div>
+
+<p>Independent Digital Design · Stockholm, Sverige</p>
+<p>© <span id="year">2026</span> NOVEXARYN</p>
+<p>Portfolio och förhandsvisning inför lansering.</p>
+</footer>
+
+<script>
+const menuButton=document.getElementById('menuButton');
+const navigation=document.getElementById('navigation');
+
+menuButton.addEventListener('click',function(){
+const open=navigation.classList.toggle('open');
+menuButton.setAttribute('aria-expanded',String(open));
+menuButton.textContent=open?'STÄNG':'MENY';
+});
+
+navigation.querySelectorAll('a').forEach(function(link){
+link.addEventListener('click',function(){
+navigation.classList.remove('open');
+menuButton.setAttribute('aria-expanded','false');
+menuButton.textContent='MENY';
+});
+});
+
+document.querySelectorAll('.package').forEach(function(button){
+button.addEventListener('click',function(){
+document.getElementById('package').value=button.dataset.package;
+});
+});
+
+document.getElementById('contactForm').addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('name').value;
+const plan=document.getElementById('package').value;
+const confirmation=document.getElementById('confirmation');
+
+confirmation.textContent='Tack '+name+'! Du har testat en projektförfrågan för '+plan+'. Formuläret fungerar i demoläge. Inga uppgifter har skickats eller sparats.';
+confirmation.style.display='block';
+this.reset();
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
